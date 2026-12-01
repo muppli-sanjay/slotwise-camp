@@ -1,0 +1,3 @@
+spring.datasource.password=YOUR_PASSWORD_HERE
+app.jwt.secret=PUT_A_RANDOM_STRING_OF_32_OR_MORE_CHARACTERS_HERE
+app.seed-password=CHOOSE_A_DEMO_PASSWORD

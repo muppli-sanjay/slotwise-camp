@@ -1,0 +1,22 @@
+# Build output
+target/
+node_modules/
+dist/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Private notes (not for GitHub)
+INTERVIEW_PREP.md
+
+# Real credentials and secrets stay local. Only the .example file is uploaded.
+backend/src/main/resources/application-local.properties
