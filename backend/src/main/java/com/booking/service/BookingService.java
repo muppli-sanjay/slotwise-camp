@@ -77,7 +77,8 @@ public class BookingService {
         if (limit != null) {
             throw new ValidationException(limit);
         }
-        // Seat availability is NOT checked here. The PostgreSQL trigger rejects an overbooking and the repository throws BookingConflictException.
+        // Seat availability is NOT checked here. The PostgreSQL trigger rejects an
+        // overbooking and the repository throws BookingConflictException.
         try {
             return bookingRepository.insert(new Booking(0, resource.resourceId(), user.userId(),
                     request.startTime(), request.endTime(), seats, BookingStatus.CONFIRMED, null));
@@ -155,6 +156,7 @@ public class BookingService {
     }
 
     // Cancels a booking and promotes waiting users, all in ONE transaction.
+    // Only the owner or an ADMIN may cancel.
     @Transactional
     public CancellationResult cancel(int bookingId, int requestingUserId) {
         Booking booking = getById(bookingId);
@@ -168,8 +170,7 @@ public class BookingService {
         }
         
         Resource resource = resourceRepository.findById(booking.resourceId())
-                .orElseThrow(() -> new NotFoundException(
-                        "Resource " + booking.resourceId() + " not found"));
+                .orElseThrow(() -> new NotFoundException("Resource " + booking.resourceId() + " not found"));
         OffsetDateTime now = OffsetDateTime.now();
 
         // Nothing left to free once the booking is over (all roles, including ADMIN)
@@ -206,14 +207,11 @@ public class BookingService {
         if (limit != null) {
             throw new ValidationException(limit);
         }
-        int free = resource.capacity()
-                - bookingRepository.peakSeatsUsed(resource.resourceId(),
-                        request.startTime(), request.endTime());
+        int free = resource.capacity()- bookingRepository.peakSeatsUsed(resource.resourceId(),request.startTime(), request.endTime());
         if (free >= seats) {
             throw new ValidationException("Those seats are free. Book them directly instead");
         }
-        return waitlistRepository.insert(resource.resourceId(), user.userId(),
-                request.startTime(), request.endTime(), seats);
+        return waitlistRepository.insert(resource.resourceId(), user.userId(),request.startTime(), request.endTime(), seats);
     }
 
     public List<WaitlistEntry> getWaitlist(int resourceId) {
@@ -243,8 +241,7 @@ public class BookingService {
             return List.of();   // the whole day is in the past
         }
 
-        List<Booking> booked = bookingRepository.findConfirmedOverlapping(
-                resourceId, OffsetDateTime.ofInstant(from, CAMPUS_ZONE), dayEnd);
+        List<Booking> booked = bookingRepository.findConfirmedOverlapping(resourceId, OffsetDateTime.ofInstant(from, CAMPUS_ZONE), dayEnd);
 
         // Cut the day at every booking start and end, then look at each piece
         TreeSet<Instant> cuts = new TreeSet<>(List.of(from, to));
@@ -262,9 +259,8 @@ public class BookingService {
         for (Instant cut : cuts) {
             if (previous != null) {
                 final Instant pieceStart = previous;
-                int used = booked.stream()
-                        .filter(b -> !b.startTime().toInstant().isAfter(pieceStart)&& b.endTime().toInstant().isAfter(pieceStart))
-                        .mapToInt(Booking::seats).sum();
+                int used = booked.stream().filter(b -> !b.startTime().toInstant().isAfter(pieceStart)
+                                && b.endTime().toInstant().isAfter(pieceStart)).mapToInt(Booking::seats).sum();
                 int seatsFree = resource.capacity() - used;
 
                 if (seatsFree >= seatsNeeded) {
@@ -299,11 +295,11 @@ public class BookingService {
         for (WaitlistEntry entry : candidates) {
             if (entry.start().isBefore(OffsetDateTime.now())) {
                 waitlistRepository.updateStatus(entry.waitlistId(), WaitlistStatus.EXPIRED);
-            // Someone who is at a limit keeps waiting
-            User waiting = userRepository.findById(entry.userId()).orElse(null);
-            if (waiting == null || limitViolation(waiting) != null) {
                 continue;
             }
+            // Someone who is at a daily or monthly limit keeps waiting
+            User waiting = userRepository.findById(entry.userId()).orElse(null);
+            if (waiting == null || limitViolation(waiting) != null) {
                 continue;
             }
 
@@ -334,12 +330,10 @@ public class BookingService {
         if (user.role() == Role.STUDENT) {
             int limit = Math.min(STUDENT_MAX_SEATS, Math.max(1, capacity / 2));
             if (seats == null) {
-                throw new ValidationException(
-                        "Please enter the number of seats you need (up to " + limit + ")");
+                throw new ValidationException("Please enter the number of seats you need (up to " + limit + ")");
             }
             if (seats < 1 || seats > limit) {
-                throw new ValidationException("Students can book 1 to " + limit
-                        + " seats of " + resource.name() + " at a time");
+                throw new ValidationException("Students can book 1 to " + limit + " seats of " + resource.name() + " at a time");
             }
             return seats;
         }
@@ -348,16 +342,13 @@ public class BookingService {
             return capacity;
         }
         if (seats < 1 || seats > capacity) {
-            throw new ValidationException(
-                    "Seats must be between 1 and " + capacity + " for " + resource.name());
+            throw new ValidationException("Seats must be between 1 and " + capacity + " for " + resource.name());
         }
         return seats;
     }
 
-    private String conflictMessage(Resource resource, OffsetDateTime start, OffsetDateTime end,
-                                   int seats) {
-        int free = Math.max(0, resource.capacity()
-                - bookingRepository.peakSeatsUsed(resource.resourceId(), start, end));
+    private String conflictMessage(Resource resource, OffsetDateTime start, OffsetDateTime end,int seats) {
+        int free = Math.max(0, resource.capacity()- bookingRepository.peakSeatsUsed(resource.resourceId(), start, end));
         String when = formatIst(start) + " and " + formatIst(end) + " IST";
 
         if (seats >= resource.capacity()) {
@@ -384,8 +375,7 @@ public class BookingService {
         if (!campusStart.toLocalDate().equals(campusEnd.toLocalDate())) {
             throw new ValidationException("A booking must start and end on the same day");
         }
-        if (campusStart.toLocalTime().isBefore(OPEN_TIME)
-                || campusEnd.toLocalTime().isAfter(CLOSE_TIME)) {
+        if (campusStart.toLocalTime().isBefore(OPEN_TIME)|| campusEnd.toLocalTime().isAfter(CLOSE_TIME)) {
             throw new ValidationException(
                     "Bookings are allowed only between " + OPEN_TIME + " and " + CLOSE_TIME);
         }
@@ -406,8 +396,7 @@ public class BookingService {
         }
     }
 
-    // null = fine, otherwise the reason. Counts bookings MADE today / this month,
-    // whatever date the slot is for. ADMIN has no limit.
+    // null = fine, otherwise the reason. Counts bookings MADE today / this month,whatever date the slot is for. ADMIN has no limit.
     private String limitViolation(User user) {
         if (user.role() == Role.ADMIN) {
             return null;
@@ -423,15 +412,13 @@ public class BookingService {
                     + (user.role() == Role.STUDENT ? "Staff" : "Admin") + " if you need more";
         }
         if (countCreated(user.userId(), today, today.plusDays(1)) >= daily) {
-            return "Daily limit reached: " + user.role() + " can make Only " + daily
-                    + " bookings per day. Try again tomorrow";
+            return "Daily limit reached: " + user.role() + " can make Only " + daily+ " bookings per day. Try again tomorrow";
         }
         return null;
     }
 
     private int countCreated(int userId, LocalDate from, LocalDate toExclusive) {
-        return bookingRepository.countCreatedBetween(userId,
-                toCampusTime(from, LocalTime.MIDNIGHT), toCampusTime(toExclusive, LocalTime.MIDNIGHT));
+        return bookingRepository.countCreatedBetween(userId,toCampusTime(from, LocalTime.MIDNIGHT), toCampusTime(toExclusive, LocalTime.MIDNIGHT));
     }
 
     // The rules and the current usage of one user, for the header counter in React
@@ -466,7 +453,8 @@ public class BookingService {
     }
 
     private static TimeSlot slot(Instant start, Instant end, int seatsFree) {
-        return new TimeSlot(OffsetDateTime.ofInstant(start, CAMPUS_ZONE),OffsetDateTime.ofInstant(end, CAMPUS_ZONE), seatsFree);
+        return new TimeSlot(OffsetDateTime.ofInstant(start, CAMPUS_ZONE),
+                OffsetDateTime.ofInstant(end, CAMPUS_ZONE), seatsFree);
     }
 
     private static String formatIst(OffsetDateTime time) {

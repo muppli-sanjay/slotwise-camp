@@ -50,11 +50,6 @@ export default function LoginPage({ onLogin, notice }) {
 
         <button type="submit">Log in</button>
         {error && <p className="error">{error}</p>}
-
-        <p className="hint">
-          Demo accounts (password <strong>Campus@123</strong>):<br />
-          ravi@campus.edu (ADMIN), meena@campus.edu (STAFF), aarav@campus.edu (STUDENT)
-        </p>
       </form>
     </div>
   );

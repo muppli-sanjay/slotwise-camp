@@ -32,8 +32,14 @@ The main idea: **overbooking is prevented by PostgreSQL, not by Java `if` checks
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/01-login.png" alt="Login" width="100%" /><br /><sub><b>Login</b></sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/18-user-badge.png" alt="Header with logo, usage chips and role badge" width="100%" /><br /><sub><b>Header with logo, usage chips and role badge</b></sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/01-login.png" alt="Login" width="100%" /><br /><sub><b>Login</b></sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/10-student-view.png" alt="Student view" width="100%" /><br /><sub><b>Student view: only the tabs a student may use</b></sub></td>
+  </tr>
+  <tr>
+    <td width="100%" align="center" valign="top" colspan="2"><img src="docs/screenshots/18-user-badge.png" alt="Header with logo, usage chips and role badge" width="100%" /><br /><sub><b>Header with logo, usage chips and role badge</b></sub></td>
+  </tr>
+  <tr>
+    <td width="100%" align="center" valign="top" colspan="2"><img src="docs/screenshots/14-rules-student.png" alt="Instructions card for a student" width="100%" /><br /><sub><b>Instructions card for a student</b></sub></td>
   </tr>
 </table>
 
@@ -41,20 +47,20 @@ The main idea: **overbooking is prevented by PostgreSQL, not by Java `if` checks
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/02-book-seats.png" alt="Book with seats and free slots" width="100%" /><br /><sub><b>Book with seats and free slots</b></sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/03-seat-sharing.png" alt="Several students sharing one lab" width="100%" /><br /><sub><b>Several students sharing one lab</b></sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/02-book-seats.png" alt="Book with seats and free slots" width="100%" /><br /><sub><b>Book with seats and free slots</b></sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/03-seat-sharing.png" alt="Several users sharing one lab" width="100%" /><br /><sub><b>Several users sharing one lab</b></sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/04-conflict.png" alt="Conflict with the resource name" width="100%" /><br /><sub><b>Conflict with the resource name</b></sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/05-recurring-rollback.png" alt="Recurring booking rolled back" width="100%" /><br /><sub><b>Recurring booking rolled back</b></sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/04-conflict.png" alt="Conflict with the resource name" width="100%" /><br /><sub><b>Conflict with the resource name</b></sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/05-recurring-rollback.png" alt="Recurring booking rolled back" width="100%" /><br /><sub><b>Recurring booking rolled back</b></sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/08-staff-whole-room.png" alt="Staff whole-room booking" width="100%" /><br /><sub><b>Staff whole-room booking</b></sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/13-equipment-booking.png" alt="Equipment booking, no seats" width="100%" /><br /><sub><b>Equipment booking, no seats</b></sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/08-staff-whole-room.png" alt="Staff whole-room booking" width="100%" /><br /><sub><b>Staff whole-room booking</b></sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/13-equipment-booking.png" alt="Equipment booking, no seats" width="100%" /><br /><sub><b>Equipment booking, no seats</b></sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/16-capacity-badge.png" alt="Resource picker with capacity badge" width="100%" /><br /><sub><b>Resource picker with capacity badge</b></sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/15-limit-reached.png" alt="Daily limit reached" width="100%" /><br /><sub><b>Daily limit reached</b></sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/16-capacity-badge.png" alt="Resource picker with capacity badge" width="100%" /><br /><sub><b>Resource picker with capacity badge</b></sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/15-limit-reached.png" alt="Daily limit reached" width="100%" /><br /><sub><b>Daily limit reached</b></sub></td>
   </tr>
 </table>
 
@@ -62,29 +68,29 @@ The main idea: **overbooking is prevented by PostgreSQL, not by Java `if` checks
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/17-my-bookings.png" alt="My bookings and All bookings" width="100%" /><br /><sub><b>My bookings and All bookings</b></sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/06-cancel-confirm.png" alt="Cancel confirmation" width="100%" /><br /><sub><b>Cancel confirmation</b></sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/17-my-bookings.png" alt="My bookings and All bookings" width="100%" /><br /><sub><b>My bookings and All bookings</b></sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/12-cancel-blocked.png" alt="Cancellation blocked" width="100%" /><br /><sub><b>Cancellation blocked</b></sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/07-cancel-promotion.png" alt="Cancel with waitlist promotion" width="100%" /><br /><sub><b>Cancel with waitlist promotion</b></sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/12-cancel-blocked.png" alt="Cancellation blocked" width="100%" /><br /><sub><b>Cancellation blocked</b></sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/06-cancel-confirm.png" alt="Cancel confirmation" width="100%" /><br /><sub><b>Cancel confirmation</b></sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/06b-cancel-confirmed.png" alt="Booking cancelled" width="100%" /><br /><sub><b>Booking cancelled</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/07-cancel-promotion.png" alt="Cancel with waitlist promotion" width="100%" /><br /><sub><b>Cancel with waitlist promotion</b></sub></td>
+    <td width="50%"></td>
   </tr>
 </table>
 
-### Roles, admin and tests
+### Admin and tests
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/10-student-view.png" alt="Student view" width="100%" /><br /><sub><b>Student view</b></sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/14-rules-student.png" alt="Instructions card for a student" width="100%" /><br /><sub><b>Instructions card for a student</b></sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/19-users-admin.png" alt="Users tab (admin)" width="100%" /><br /><sub><b>Users tab (admin)</b></sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/20-resource-page.png" alt="Resources tab (admin)" width="100%" /><br /><sub><b>Resources tab (admin)</b></sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/09-reports.png" alt="Reports (admin)" width="100%" /><br /><sub><b>Reports (admin)</b></sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/19-users-admin.png" alt="Users tab (admin)" width="100%" /><br /><sub><b>Users tab (admin)</b></sub></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/11-tests.png" alt="54 tests passing" width="100%" /><br /><sub><b>54 tests passing</b></sub></td>
-    <td width="50%"></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/09-reports.png" alt="Reports (admin)" width="100%" /><br /><sub><b>Reports (admin)</b></sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/11-tests.png" alt="59 tests passing" width="100%" /><br /><sub><b>59 tests passing</b></sub></td>
   </tr>
 </table>
 
@@ -103,7 +109,7 @@ The main idea: **overbooking is prevented by PostgreSQL, not by Java `if` checks
 - **Resources (admin):** add resources and activate or deactivate them
 - **Reports (admin):** utilization, peak hours, top users and cancellation rate, using CTEs and window functions
 - **About page:** what the app is, how it is built and who built it
-- **Tests:** 54 JUnit 5 / MockMvc tests, including concurrency tests (10 threads)
+- **Tests:** 59 JUnit 5 / MockMvc tests, including concurrency tests (10 threads)
 
 ## Resource types
 
@@ -307,7 +313,7 @@ cd backend
 mvn clean test
 ```
 
-Expected result: 54 tests pass. Tests use the real database and clean up after themselves.
+Expected result: 59 tests pass. Tests use the real database and clean up after themselves.
 
 ### Configuration
 
@@ -332,3 +338,7 @@ Expected result: 54 tests pass. Tests use the real database and clean up after t
 ## Author
 
 **Mupplisanjay P** - B.Tech AI & Data Science
+
+## License
+
+This project is released under the [MIT License](LICENSE).

@@ -2,21 +2,30 @@
 target/
 node_modules/
 dist/
+dist-ssr/
+
+# Real credentials and secrets stay local. Only the .example file is uploaded.
+backend/src/main/resources/application-local.properties
+application-local.properties
+*.local
+
+# Private notes (not for GitHub)
+INTERVIEW_PREP.md
 
 # IDE files
 .idea/
 *.iml
 .vscode/
+.classpath
+.project
+.settings/
+.factorypath
 
 # OS files
 .DS_Store
 Thumbs.db
 
-# Logs
+# Logs and crash dumps
 *.log
-
-# Private notes (not for GitHub)
-INTERVIEW_PREP.md
-
-# Real credentials and secrets stay local. Only the .example file is uploaded.
-backend/src/main/resources/application-local.properties
+npm-debug.log*
+hs_err_pid*
