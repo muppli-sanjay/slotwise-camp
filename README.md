@@ -18,6 +18,12 @@ SlotWise-Camp is a full-stack campus resource booking app built with React, Spri
 
 The main idea: **overbooking is prevented by PostgreSQL, not by Java `if` checks.** Each booking uses a number of `seats` of a resource. A `BEFORE INSERT` trigger locks the resource row and rejects the booking if the peak seat usage in that time range would exceed the capacity. PostgreSQL raises SQLState `23P01`, the repository converts it into a `BookingConflictException`, and the API answers **HTTP 409**.
 
+## Live Demo
+
+**[Open SlotWise-Camp](https://slotwise-camp.pages.dev/)**
+
+> **Note:** the backend runs on Render's free tier, which sleeps after a period of inactivity. The first request after that can take **30–50 seconds** while the server wakes up. After that, the app responds normally.
+
 **Demo accounts** (local setup, password `Campus@123`):
 
 | Email | Role |

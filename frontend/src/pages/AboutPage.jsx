@@ -1,4 +1,7 @@
 import './AboutPage.css';
+import GitHubIcon from '@mui/icons-material/GitHub';
+import EmailIcon from '@mui/icons-material/Email';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
 
 const appInfo = {
   name: 'SlotWise-Camp',
@@ -47,7 +50,7 @@ const features = [
 
 const contact = {
   name: 'Mupplisanjay P',
-  instagram: 'https://www.instagram.com/mupplisanjay?bqrl=aGtyamVlcnhhYXI1',
+  github: 'https://github.com/muppli-sanjay',
   email: 'mupplisanjay03@gmail.com',
   linkedin: 'https://www.linkedin.com/in/mupplisanjay-p03',
 };
@@ -108,15 +111,21 @@ export default function AboutPage() {
             <h4>{contact.name}</h4>
             <ul className="about-links">
               <li>
-                <span>Instagram</span>
-                <a href={contact.instagram} target="_blank" rel="noopener noreferrer">Open profile</a>
+                <span>
+                  <GitHubIcon fontSize="small" /> GitHub
+                </span>
+                <a href={contact.github} target="_blank" rel="noopener noreferrer">Open profile</a>
               </li>
               <li>
-                <span>Email</span>
+                <span>
+                  <EmailIcon fontSize="small" /> Email
+                </span>
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>
               </li>
               <li>
-                <span>LinkedIn</span>
+                <span>
+                  <LinkedInIcon fontSize="small" /> LinkedIn
+                </span>
                 <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">Open profile</a>
               </li>
             </ul>
